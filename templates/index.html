@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack AI | Your Fitness Journey</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">FitTrack<span> AI</span></a>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline">Login</a>
+            <a href="#register" class="btn btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">YOUR PERSONAL FITNESS COMPANION</p>
+                <h1>Build a Stronger<br> <span>You.</span></h1>
+                <p class="hero-description">
+                    Discover personalized workouts, track your progress,
+                    and build healthy habits with FitTrack AI.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#register" class="btn btn-primary">Start Your Journey →</a>
+                    <a href="#features" class="btn btn-outline">Explore Features</a>
+                </div>
+                <div class="hero-note">
+                    <span>✓ Personalized plans</span>
+                    <span>✓ Progress tracking</span>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="fitness-card">
+                    <div class="card-top">
+                        <div>
+                            <p class="muted">YOUR NEXT STEP</p>
+                            <h3>Move Better. Feel Better.</h3>
+                        </div>
+                        <span class="fitness-icon">💪</span>
+                    </div>
+                    <div class="workout-item">
+                        <span class="exercise-icon">🏃</span>
+                        <div>
+                            <strong>Cardio</strong>
+                            <p>Build endurance</p>
+                        </div>
+                        <span class="duration">20 min</span>
+                    </div>
+                    <div class="workout-item">
+                        <span class="exercise-icon">🏋️</span>
+                        <div>
+                            <strong>Strength</strong>
+                            <p>Build consistency</p>
+                        </div>
+                        <span class="duration">15 min</span>
+                    </div>
+                    <div class="workout-item">
+                        <span class="exercise-icon">🧘</span>
+                        <div>
+                            <strong>Recovery</strong>
+                            <p>Stretch and relax</p>
+                        </div>
+                        <span class="duration">10 min</span>
+                    </div>
+                    <p class="card-footer">Small steps. Lasting progress. ✨</p>
+                </div>
+                <div class="floating-badge">🎯 Your goals, your plan</div>
+            </div>
+        </section>
+
+        <section class="features section" id="features">
+            <div class="section-heading">
+                <p class="eyebrow">WHY FITTRACK AI?</p>
+                <h2>Your fitness journey, simplified.</h2>
+                <p>Everything you need to start building a healthier routine.</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Fitness Analysis</h3>
+                    <p>Calculate your BMI and understand your starting point.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon">🤖</span>
+                    <h3>Smart Recommendations</h3>
+                    <p>Explore workouts based on your fitness goals and experience.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon">📈</span>
+                    <h3>Progress Tracking</h3>
+                    <p>Keep track of your fitness journey and celebrate your progress.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="register-section section" id="register">
+            <div class="register-card">
+                <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+                <h2>Ready to get moving?</h2>
+                <p>Create your profile to receive a personalized fitness plan.</p>
+                <a href="#registration-form" class="btn btn-primary">Create Your Profile →</a>
+            </div>
+
+            <form id="registration-form" class="form-card" action="{{ url_for('register') }}" method="POST">
+                <h2>Create Account</h2>
+                <p class="form-subtitle">Enter your details to get started.</p>
+
+                <label for="name">Full Name</label>
+                <input id="name" type="text" name="name" placeholder="Enter your name" required maxlength="100">
+
+                <label for="email">Email Address</label>
+                <input id="email" type="email" name="email" placeholder="you@example.com" required maxlength="254">
+
+                <div class="form-row">
+                    <div>
+                        <label for="age">Age</label>
+                        <input id="age" type="number" name="age" min="13" max="100" placeholder="Age" required>
+                    </div>
+                    <div>
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select</option>
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                            <option value="Other">Other</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label for="height">Height (cm)</label>
+                        <input id="height" type="number" name="height" min="50" max="250" step="0.1" placeholder="160" required>
+                    </div>
+                    <div>
+                        <label for="weight">Weight (kg)</label>
+                        <input id="weight" type="number" name="weight" min="10" max="500" step="0.1" placeholder="60" required>
+                    </div>
+                </div>
+
+                <label for="goal">Fitness Goal</label>
+                <select id="goal" name="goal" required>
+                    <option value="">Choose your goal</option>
+                    <option value="Weight Loss">Weight Loss</option>
+                    <option value="Muscle Gain">Muscle Gain</option>
+                    <option value="General Fitness">General Fitness</option>
+                </select>
+
+                <label for="experience">Experience Level</label>
+                <select id="experience" name="experience" required>
+                    <option value="">Choose your level</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+
+                <label for="password">Password (minimum 8 characters)</label>
+                <input id="password" type="password" name="password" minlength="8" placeholder="Create a password" autocomplete="new-password" required>
+
+                <button type="submit" class="btn btn-primary submit-btn">Create My Account →</button>
+
+                <p class="login-note">
+                    Already have an account?
+                    <a href="{{ url_for('login') }}">Login here</a>
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <a href="/" class="logo">FitTrack<span> AI</span></a>
+        <p>Build healthy habits, one day at a time.</p>
+        <p class="footer-small">Fitness guidance is general information, not a medical diagnosis.</p>
+    </footer>
+
+</body>
+</html>

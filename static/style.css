@@ -1,0 +1,598 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #6558e8;
+    --primary-dark: #5144d0;
+    --secondary: #13b89a;
+    --background: #f7f8fc;
+    --surface: #ffffff;
+    --text: #20243a;
+    --muted: #737991;
+    --border: #e7e9f2;
+    --shadow: 0 16px 45px rgba(35, 39, 75, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button,
+.btn {
+    cursor: pointer;
+}
+
+.navbar {
+    min-height: 82px;
+    padding: 16px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links > a:not(.btn):hover,
+.login-note a:hover {
+    color: var(--primary);
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 11px;
+    font-weight: 700;
+    font-size: 14px;
+    border: 1px solid transparent;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 7px 18px rgba(101, 88, 232, 0.2);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-outline {
+    color: var(--text);
+    background: white;
+    border-color: var(--border);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.hero {
+    padding: 90px 8% 100px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 70px;
+    background:
+        radial-gradient(circle at 80% 20%, #e7e4ff 0, transparent 34%),
+        linear-gradient(135deg, #fbfbff, #f0f1ff);
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 610px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-size: clamp(44px, 5.5vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero-description {
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.hero-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 27px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #626981;
+}
+
+.hero-note span::first-letter {
+    color: var(--secondary);
+}
+
+.hero-visual {
+    position: relative;
+    max-width: 480px;
+    width: 100%;
+    justify-self: center;
+    padding: 15px;
+}
+
+.fitness-card {
+    background: white;
+    border: 1px solid #efeff8;
+    border-radius: 25px;
+    padding: 29px;
+    box-shadow: 0 28px 70px rgba(55, 51, 120, 0.13);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 27px;
+}
+
+.muted {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.card-top h3 {
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.fitness-icon {
+    font-size: 28px;
+    background: #f0eeff;
+    border-radius: 15px;
+    padding: 12px;
+}
+
+.workout-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px 0;
+    border-bottom: 1px solid #f0f1f6;
+}
+
+.exercise-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    background: #f2f1ff;
+    border-radius: 13px;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.workout-item strong {
+    font-size: 13px;
+}
+
+.workout-item p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.duration {
+    margin-left: auto;
+    white-space: nowrap;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.card-footer {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    padding-top: 21px;
+}
+
+.floating-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+}
+
+.section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2,
+.register-card h2 {
+    font-size: clamp(27px, 3.5vw, 39px);
+    line-height: 1.3;
+    letter-spacing: -1px;
+    margin-bottom: 13px;
+}
+
+.section-heading > p:last-child,
+.register-card > p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.feature-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    background: #f0eeff;
+    border-radius: 15px;
+    font-size: 25px;
+    margin-bottom: 21px;
+}
+
+.feature-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.register-section {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: start;
+    gap: 55px;
+    background: #eeedff;
+}
+
+.register-card {
+    position: sticky;
+    top: 115px;
+    padding-top: 30px;
+}
+
+.register-card h2 {
+    max-width: 400px;
+}
+
+.register-card > p:not(.eyebrow) {
+    margin-bottom: 27px;
+    line-height: 1.9;
+}
+
+.form-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: var(--shadow);
+}
+
+.form-card h2 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.form-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.form-card label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 17px 0 7px;
+}
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    background: #fbfbfe;
+    border: 1px solid #e2e4ef;
+    border-radius: 10px;
+    color: var(--text);
+    outline: none;
+    font-size: 13px;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(101, 88, 232, 0.1);
+}
+
+.form-card input::placeholder {
+    color: #a0a5b8;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-row > div {
+    min-width: 0;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 26px;
+    padding: 15px;
+}
+
+.login-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+.login-note a {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 35px 7%;
+    background: white;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+footer > p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+footer .footer-small {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        padding: 70px 7%;
+    }
+
+    .hero-content {
+        max-width: 700px;
+    }
+
+    .hero-visual {
+        max-width: 500px;
+    }
+
+    .register-section {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .register-card {
+        position: static;
+        padding-top: 0;
+    }
+
+    .form-card {
+        width: 100%;
+        max-width: 650px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        min-height: 70px;
+        padding: 13px 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .nav-links > a:first-child {
+        display: none;
+    }
+
+    .nav-links .btn {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 55px 6% 70px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-note {
+        gap: 12px;
+    }
+
+    .fitness-card {
+        padding: 21px;
+    }
+
+    .floating-badge {
+        right: 0;
+        font-size: 10px;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        padding: 25px;
+    }
+
+    .register-section {
+        gap: 25px;
+    }
+
+    .form-card {
+        padding: 23px 18px;
+    }
+
+    .form-row {
+        gap: 10px;
+    }
+
+    .form-card input,
+    .form-card select {
+        padding: 12px 9px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}

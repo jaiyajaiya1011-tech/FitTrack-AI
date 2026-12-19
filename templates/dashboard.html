@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | FitTrack AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background: #f7f8fc;
+            color: #20233b;
+        }
+
+    .dashboard {
+        max-width: 1150px;
+        margin: 0 auto;
+        padding: 40px 22px 60px;
+    }
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+        font-size: clamp(26px, 4vw, 36px);
+        margin: 8px 0;
+    }
+
+    .dashboard-header p {
+        color: #747991;
+        font-size: 14px;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .dash-card {
+        background: white;
+        border: 1px solid #e8eaf3;
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 8px 25px rgba(35, 39, 75, 0.04);
+    }
+
+    .card-label {
+        color: #747991;
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .card-value {
+        font-size: 29px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        overflow-wrap: anywhere;
+    }
+
+    .card-note {
+        color: #747991;
+        font-size: 12px;
+        margin-top: 9px;
+        line-height: 1.6;
+    }
+
+    .goal-card {
+        background: linear-gradient(135deg, #6558e8, #8d6bea);
+        color: white;
+    }
+
+    .goal-card .card-label,
+    .goal-card .card-note {
+        color: #eeebff;
+    }
+
+    .section-card {
+        background: white;
+        border: 1px solid #e8eaf3;
+        border-radius: 18px;
+        padding: 26px;
+        margin-bottom: 24px;
+    }
+
+    .section-card h2 {
+        font-size: 21px;
+        margin-bottom: 8px;
+    }
+
+    .section-description {
+        color: #747991;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 22px;
+    }
+
+    .workout-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .workout-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 17px;
+        border: 1px solid #ececf5;
+        border-radius: 14px;
+        background: #fcfcff;
+    }
+
+    .workout-icon {
+        width: 45px;
+        height: 45px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        background: #f0eeff;
+        border-radius: 13px;
+        font-size: 22px;
+    }
+
+    .workout-row h3 {
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .workout-row p {
+        color: #747991;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .tips-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .tip {
+        padding: 18px;
+        border-radius: 14px;
+        background: #f8f7ff;
+    }
+
+    .tip span {
+        font-size: 23px;
+    }
+
+    .tip h3 {
+        font-size: 14px;
+        margin: 12px 0 7px;
+    }
+
+    .tip p {
+        color: #747991;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .dashboard-footer {
+        text-align: center;
+        color: #85899e;
+        font-size: 12px;
+        line-height: 1.7;
+        padding-top: 10px;
+    }
+
+    .logout-btn {
+        text-decoration: none;
+    }
+
+    @media (max-width: 760px) {
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .workout-list,
+        .tips-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard {
+            padding: 28px 15px 40px;
+        }
+
+        .section-card {
+            padding: 20px;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+
+```
+<nav class="navbar">
+    <a href="/" class="logo">FitTrack<span> AI</span></a>
+    <div class="nav-links">
+        <span>My Dashboard</span>
+        <a href="{{ url_for('logout') }}" class="btn btn-outline logout-btn">Logout</a>
+    </div>
+</nav>
+
+<main class="dashboard">
+
+    <header class="dashboard-header">
+        <div>
+            <p class="eyebrow">YOUR PERSONAL FITNESS SPACE</p>
+            <h1>Hello, {{ user.name }}! 👋</h1>
+            <p>Small steps every day can build healthy habits.</p>
+        </div>
+        <a href="{{ url_for('logout') }}" class="btn btn-primary logout-btn">Logout →</a>
+    </header>
+
+    <section class="dashboard-grid">
+        <article class="dash-card">
+            <p class="card-label">Your BMI</p>
+            <div class="card-value">{{ bmi }}</div>
+            <p class="card-note">BMI is a general screening measure, not a diagnosis.</p>
+        </article>
+
+        <article class="dash-card">
+            <p class="card-label">BMI Category</p>
+            <div class="card-value">{{ category }}</div>
+            <p class="card-note">Interpret BMI alongside other health factors.</p>
+        </article>
+
+        <article class="dash-card goal-card">
+            <p class="card-label">Your Fitness Goal</p>
+            <div class="card-value">{{ user.goal }}</div>
+            <p class="card-note">Experience level: {{ user.experience }}</p>
+        </article>
+    </section>
+
+    <section class="section-card">
+        <h2>🏋️ Your Recommended Workout</h2>
+        <p class="section-description">
+            These starter exercises are selected according to your fitness goal.
+            Adjust the intensity to your ability and take breaks when needed.
+        </p>
+
+        <div class="workout-list">
+            {% for exercise, prescription in workouts %}
+                <article class="workout-row">
+                    <div class="workout-icon">
+                        {% if loop.index == 1 %}
+                            🏃
+                        {% elif loop.index == 2 %}
+                            💪
+                        {% elif loop.index == 3 %}
+                            🏋️
+                        {% else %}
+                            🧘
+                        {% endif %}
+                    </div>
+                    <div>
+                        <h3>{{ exercise }}</h3>
+                        <p>{{ prescription }}</p>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="section-card">
+        <h2>🌱 Build Healthy Habits</h2>
+        <p class="section-description">
+            Simple habits can help you stay consistent throughout the week.
+        </p>
+
+        <div class="tips-grid">
+            <article class="tip">
+                <span>💧</span>
+                <h3>Stay Hydrated</h3>
+                <p>Drink water regularly and pay attention to your body's needs.</p>
+            </article>
+
+            <article class="tip">
+                <span>😴</span>
+                <h3>Rest and Recover</h3>
+                <p>Get enough sleep and allow your body time to recover.</p>
+            </article>
+
+            <article class="tip">
+                <span>📅</span>
+                <h3>Be Consistent</h3>
+                <p>Start with manageable activity and increase it gradually.</p>
+            </article>
+        </div>
+    </section>
+
+    <p class="dashboard-footer">
+        FitTrack AI · Personalized fitness recommendations<br>
+        This starter plan provides general fitness information, not medical advice.
+        Stop exercising if you feel unwell or experience pain.
+    </p>
+
+</main>
+```
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | FitTrack AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-page {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding: 45px 20px;
+            background: radial-gradient(circle at top left, #e7e4ff, transparent 45%);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            border: 1px solid #e7e9f2;
+            border-radius: 22px;
+            padding: 38px;
+            box-shadow: 0 20px 60px rgba(35, 39, 75, 0.10);
+        }
+
+        .login-symbol {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 17px;
+            background: #f0eeff;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+
+        .login-card h1 {
+            font-size: 29px;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .login-description {
+            color: #737991;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .login-card label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 17px 0 7px;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e2e4ef;
+            border-radius: 10px;
+            background: #fbfbfe;
+            font: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .login-card input:focus {
+            border-color: #6558e8;
+            box-shadow: 0 0 0 3px rgba(101, 88, 232, 0.1);
+        }
+
+        .login-submit {
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .login-bottom {
+            text-align: center;
+            color: #737991;
+            font-size: 12px;
+            margin-top: 22px;
+        }
+
+        .login-bottom a,
+        .back-home {
+            color: #6558e8;
+            font-weight: 700;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 22px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">FitTrack<span> AI</span></a>
+        <a href="/" class="btn btn-outline">Home</a>
+    </nav>
+
+    <main class="login-page">
+        <section class="login-card">
+            <div class="login-symbol">💪</div>
+
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>Login to FitTrack AI</h1>
+            <p class="login-description">
+                Continue your fitness journey, one step at a time.
+            </p>
+
+            <form action="{{ url_for('login') }}" method="POST">
+                <label for="email">Email Address</label>
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="Enter your registered email"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" class="btn btn-primary login-submit">
+                    Login to Your Account →
+                </button>
+            </form>
+
+            <p class="login-bottom">
+                Don't have an account?
+                <a href="/#register">Create an account</a>
+            </p>
+
+            <a href="/" class="back-home">← Back to Home</a>
+        </section>
+    </main>
+
+    <footer>
+        <a href="/" class="logo">FitTrack<span> AI</span></a>
+        <p>Build healthy habits, one day at a time.</p>
+    </footer>
+
+</body>
+</html>
